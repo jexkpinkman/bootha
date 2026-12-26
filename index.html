@@ -3,18 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bootha — Online Photo Booth</title>
-<meta name="description" content="Bootha is a cute online photo booth. Snap a strip with pastel frames, filters and stickers, then download it in high resolution.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23ffb7d5'/%3E%3Ccircle cx='50' cy='42' r='18' fill='%23fff'/%3E%3Crect x='24' y='66' width='52' height='10' rx='5' fill='%23fff'/%3E%3C/svg%3E">
+<title>Bootha — Photo Booth Studio</title>
+<meta name="description" content="Bootha is a Korean-style photo booth studio in your browser. Live frame preview, studio backdrops, 4-cut strips, duo mode with a partner, PNG and GIF downloads.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23111'/%3E%3Crect x='30' y='14' width='40' height='72' rx='5' fill='%23fff'/%3E%3Crect x='36' y='21' width='28' height='17' fill='%23ffb7d5'/%3E%3Crect x='36' y='43' width='28' height='17' fill='%23a9d3ff'/%3E%3Crect x='36' y='65' width='28' height='12' fill='%23cdb0ff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="bg-blob blob-a"></div><div class="bg-blob blob-b"></div><div class="bg-blob blob-c"></div>
 
 <header class="topbar">
-  <a class="logo" href="#"><span class="logo-mark">✿</span> Bootha</a>
+  <a class="logo" href="#"><span class="logo-mark"></span>BOOTHA <em>STUDIO</em></a>
   <nav class="top-links">
     <a href="#booth">Booth</a><a href="#result">Result</a>
     <a class="pill-link" href="https://jexkcode.web.id" target="_blank" rel="noopener">by JexkCode</a>
@@ -23,52 +22,102 @@
 
 <main>
   <section class="hero">
-    <p class="eyebrow">ONLINE PHOTO BOOTH</p>
-    <h1>Snap a strip,<br><span>keep the moment.</span></h1>
-    <p class="sub">Pick a pastel frame, strike a pose, add stickers — your photo strip is ready to download in seconds.</p>
+    <p class="eyebrow">SELF PHOTO STUDIO</p>
+    <h1>Life in four cuts.</h1>
+    <p class="sub">You are already inside the frame. Pick a backdrop, pose on the countdown, take the strip home.</p>
   </section>
 
   <section class="studio" id="booth">
     <div class="stage-card">
-      <div class="stage" id="stage">
-        <video id="cam" autoplay playsinline muted></video>
-        <div class="stage-empty" id="stageEmpty">
-          <div class="empty-icon">✿</div>
-          <p><strong>Your camera preview lives here</strong></p>
-          <p class="muted">Allow camera access, or upload photos instead.</p>
+      <div class="live-frame layout-4" id="liveFrame">
+        <div class="live-decor" id="liveDecor"></div>
+        <div class="live-head" id="liveHead">BOOTHA STUDIO</div>
+        <img class="custom-frame-overlay" id="customFrameOverlay" alt="" hidden>
+        <div class="slots" id="slots"></div>
+        <div class="live-foot">
+          <strong id="liveCaption">best day ever ♡</strong>
+          <span id="liveDate">Bootha Studio</span>
         </div>
+        <video id="cam" autoplay playsinline muted></video>
         <div class="countdown" id="countdown" hidden>3</div>
         <div class="flash" id="flash"></div>
         <div class="shot-dots" id="shotDots"></div>
       </div>
       <div class="stage-actions">
-        <button class="btn btn-primary" id="startCamBtn">Start camera</button>
+        <button class="btn btn-ghost" id="startCamBtn">Start camera</button>
         <button class="btn btn-shoot" id="shootBtn" disabled>● Snap strip</button>
-        <label class="btn btn-ghost" for="uploadInput">Upload photos</label>
+        <label class="btn btn-ghost" for="uploadInput">Upload</label>
         <input type="file" id="uploadInput" accept="image/*" multiple hidden>
       </div>
-      <p class="status" id="status">Photos never leave your device — everything runs in your browser.</p>
-      <div class="thumbs" id="thumbs"></div>
+      <p class="status" id="status">Photos stay on your device in solo mode. In duo mode they go straight to your partner.</p>
+      <div class="duo-box" id="duoBox" hidden>
+        <div class="duo-head">
+          <strong>Duo room</strong>
+          <span class="duo-pill" id="duoPill">Not connected</span>
+        </div>
+        <p class="duo-copy" id="duoCopy">Create a room and share the code, or join your partner's room.</p>
+        <div class="duo-actions">
+          <button class="btn btn-primary btn-small" id="createRoomBtn">Create room</button>
+          <div class="join-row">
+            <input id="roomCodeInput" type="text" maxlength="6" autocomplete="off" spellcheck="false" placeholder="CODE" aria-label="Room code">
+            <button class="btn btn-ghost btn-small" id="joinRoomBtn">Join</button>
+          </div>
+        </div>
+        <div class="room-share" id="roomShare" hidden>
+          <span>Room code</span>
+          <strong id="roomCodeText">------</strong>
+          <button class="mini-btn" id="copyRoomBtn">Copy invite link</button>
+        </div>
+        <button class="mini-btn duo-leave" id="leaveRoomBtn" hidden>Leave duo mode</button>
+      </div>
     </div>
 
     <aside class="panel">
       <div class="group">
+        <h2>Mode</h2>
+        <div class="seg" id="modeSeg">
+          <button data-mode="solo" class="active">Solo</button>
+          <button data-mode="duo">Duo · 2 phones</button>
+        </div>
+        <p class="mode-note" id="modeNote">Just you and the camera.</p>
+      </div>
+
+      <div class="group">
         <h2>Layout</h2>
-        <div class="seg" id="layoutSeg">
-          <button data-layout="4" class="active">Strip · 4</button>
-          <button data-layout="3">Strip · 3</button>
-          <button data-layout="grid">Grid 2×2</button>
+        <div class="layout-grid" id="layoutSeg">
+          <button data-layout="4" class="active"><i class="lay lay-4"></i>4-cut</button>
+          <button data-layout="3"><i class="lay lay-3"></i>3-cut</button>
+          <button data-layout="grid"><i class="lay lay-grid"></i>Grid 2×2</button>
+          <button data-layout="polaroid"><i class="lay lay-pol"></i>Polaroid</button>
+          <button data-layout="story"><i class="lay lay-story"></i>Story 9:16</button>
         </div>
       </div>
 
       <div class="group">
-        <h2>Frame</h2>
-        <div class="swatches" id="frameSwatches"></div>
+        <h2>Backdrop</h2>
+        <div class="swatches" id="backdropSwatches"></div>
       </div>
 
       <div class="group">
-        <h2>Filter</h2>
+        <h2>Template frame</h2>
+        <div class="cat-chips" id="templateCats"></div>
+        <div class="template-gallery" id="templateGallery"></div>
+        <div class="custom-frame-row">
+          <label class="btn btn-ghost btn-small" for="customFrameInput">Upload custom frame PNG</label>
+          <input type="file" id="customFrameInput" accept="image/png,image/webp" hidden>
+          <button class="mini-btn" id="clearCustomFrameBtn" hidden>Remove custom</button>
+        </div>
+        <p class="mode-note">Transparent PNG overlays the whole strip. Pick a template any time — before or after shooting.</p>
+      </div>
+
+      <div class="group">
+        <h2>Studio filter</h2>
         <div class="chips" id="filterChips"></div>
+      </div>
+
+      <div class="group row-group">
+        <h2>Pose guide</h2>
+        <label class="switch"><input type="checkbox" id="poseToggle" checked><span></span></label>
       </div>
 
       <div class="group">
@@ -77,7 +126,7 @@
       </div>
 
       <div class="group">
-        <h2>Stickers <span class="hint">tap to add, drag on the strip</span></h2>
+        <h2>Stickers <span class="hint">tap to add, drag on the result</span></h2>
         <div class="stickers" id="stickerPalette"></div>
         <button class="mini-btn" id="clearStickersBtn">Clear stickers</button>
       </div>
@@ -89,6 +138,7 @@
       <h2>Your strip</h2>
       <div class="result-actions">
         <button class="btn btn-ghost" id="retakeBtn">Retake</button>
+        <button class="btn btn-ghost" id="downloadGifBtn" disabled>Download GIF</button>
         <button class="btn btn-primary" id="downloadBtn" disabled>Download PNG</button>
       </div>
     </div>
@@ -100,10 +150,12 @@
 </main>
 
 <footer>
-  <span>✿ Bootha</span>
+  <span>BOOTHA STUDIO</span>
   <span>Made by <a href="https://jexkcode.web.id" target="_blank" rel="noopener">JexkCode</a> · <a href="https://www.instagram.com/jexk.env" target="_blank" rel="noopener">@jexk.env</a></span>
 </footer>
 
+<script src="js/vendor/peerjs.min.js"></script>
+<script src="js/gif-encoder.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
