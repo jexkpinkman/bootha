@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bootha — Online Photo Booth</title>
+<meta name="description" content="Bootha is a cute online photo booth. Snap a strip with pastel frames, filters and stickers, then download it in high resolution.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23ffb7d5'/%3E%3Ccircle cx='50' cy='42' r='18' fill='%23fff'/%3E%3Crect x='24' y='66' width='52' height='10' rx='5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="bg-blob blob-a"></div><div class="bg-blob blob-b"></div><div class="bg-blob blob-c"></div>
+
+<header class="topbar">
+  <a class="logo" href="#"><span class="logo-mark">✿</span> Bootha</a>
+  <nav class="top-links">
+    <a href="#booth">Booth</a><a href="#result">Result</a>
+    <a class="pill-link" href="https://jexkcode.web.id" target="_blank" rel="noopener">by JexkCode</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">ONLINE PHOTO BOOTH</p>
+    <h1>Snap a strip,<br><span>keep the moment.</span></h1>
+    <p class="sub">Pick a pastel frame, strike a pose, add stickers — your photo strip is ready to download in seconds.</p>
+  </section>
+
+  <section class="studio" id="booth">
+    <div class="stage-card">
+      <div class="stage" id="stage">
+        <video id="cam" autoplay playsinline muted></video>
+        <div class="stage-empty" id="stageEmpty">
+          <div class="empty-icon">✿</div>
+          <p><strong>Your camera preview lives here</strong></p>
+          <p class="muted">Allow camera access, or upload photos instead.</p>
+        </div>
+        <div class="countdown" id="countdown" hidden>3</div>
+        <div class="flash" id="flash"></div>
+        <div class="shot-dots" id="shotDots"></div>
+      </div>
+      <div class="stage-actions">
+        <button class="btn btn-primary" id="startCamBtn">Start camera</button>
+        <button class="btn btn-shoot" id="shootBtn" disabled>● Snap strip</button>
+        <label class="btn btn-ghost" for="uploadInput">Upload photos</label>
+        <input type="file" id="uploadInput" accept="image/*" multiple hidden>
+      </div>
+      <p class="status" id="status">Photos never leave your device — everything runs in your browser.</p>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+
+    <aside class="panel">
+      <div class="group">
+        <h2>Layout</h2>
+        <div class="seg" id="layoutSeg">
+          <button data-layout="4" class="active">Strip · 4</button>
+          <button data-layout="3">Strip · 3</button>
+          <button data-layout="grid">Grid 2×2</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <h2>Frame</h2>
+        <div class="swatches" id="frameSwatches"></div>
+      </div>
+
+      <div class="group">
+        <h2>Filter</h2>
+        <div class="chips" id="filterChips"></div>
+      </div>
+
+      <div class="group">
+        <h2>Caption</h2>
+        <input id="captionInput" type="text" maxlength="32" placeholder="best day ever ♡" value="best day ever ♡">
+      </div>
+
+      <div class="group">
+        <h2>Stickers <span class="hint">tap to add, drag on the strip</span></h2>
+        <div class="stickers" id="stickerPalette"></div>
+        <button class="mini-btn" id="clearStickersBtn">Clear stickers</button>
+      </div>
+    </aside>
+  </section>
+
+  <section class="result" id="result">
+    <div class="result-head">
+      <h2>Your strip</h2>
+      <div class="result-actions">
+        <button class="btn btn-ghost" id="retakeBtn">Retake</button>
+        <button class="btn btn-primary" id="downloadBtn" disabled>Download PNG</button>
+      </div>
+    </div>
+    <div class="strip-wrap" id="stripWrap">
+      <canvas id="stripCanvas" width="640" height="1920"></canvas>
+      <p class="strip-placeholder" id="stripPlaceholder">Your finished strip will appear here after the last shot.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>✿ Bootha</span>
+  <span>Made by <a href="https://jexkcode.web.id" target="_blank" rel="noopener">JexkCode</a> · <a href="https://www.instagram.com/jexk.env" target="_blank" rel="noopener">@jexk.env</a></span>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
